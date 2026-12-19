@@ -7,12 +7,12 @@
      コインにかえるか、スターのままとっておける。
    ・ポイントは単語トラベルと共通：localStorage "tt_rika_log" に {w,q,b} を足すだけ。単語トラベルを開くと、1回だけ通帳に入る。
    ・話は教科書の順に続けて読む。「単元をえらぶ」で変えられる。最後の「灯台」の単元は、ほかの話（第1〜96話）を全部読み終えてから開く。
-   ・12/19：生徒は第1〜22話を読める（STUDENT_EPS）。第23話からは「いま作っています」。先生の確認用番号（1899・2899・3899）は全部の話を見られる。
+   ・12/19：生徒は第1〜24話を読める（STUDENT_EPS）。第25話からは「いま作っています」。先生の確認用番号（1899・2899・3899）は全部の話を見られる。
    ========================================================= */
 (function () {
   "use strict";
   var STUDENTS_OPEN = true;                  // 12/19：生徒にも開く（上村先生 12/21 から生徒に見せる）
-  var STUDENT_EPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]; // 生徒が読める話。話ができたら、ここに番号を足す
+  var STUDENT_EPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]; // 生徒が読める話。話ができたら、ここに番号を足す
   var TEST_NUMS = ["1899", "2899", "3899"];  // 単語トラベルと同じ、先生の確認用番号
   var TANGO_URL = "/Tango-test/tango_travel/";
   var KEY = "rikaTravel_v1", LOG = "tt_rika_log";
@@ -153,9 +153,9 @@
     o.innerHTML = '<div class="pic" style="background:linear-gradient(180deg,#0d1b4c,#5b3a8c 40%,#e98aa6 78%,#f6c56a)"><div class="ph"><b>🌅 オープニングの絵（準備中）</b>' +
       (TESTER ? '<small>実写のような夜明けの野原。半分うもれたガラスびんの手紙が光る。遠くに小さな灯台。人物・文字なし。</small>' : '') +
       '</div><img src="img/opening.webp" alt="" onerror="this.remove()"></div><div class="nar">夜明けの野原で、ガラスびんが光っていた。</div>' +
-      '<button class="btn gold" id="opgo" style="max-width:420px;margin:10px auto;opacity:0;animation:appear .8s 3.2s forwards">旅をはじめる</button>';
+      '<button class="btn gold" id="opgo" style="max-width:420px;margin:10px auto;opacity:0;animation:appear .8s 3.2s forwards">' + (S.op ? 'もどる' : '旅をはじめる') + '</button>';
     document.body.appendChild(o);
-    $("opgo").onclick = function () { S.op = 1; save(); o.remove(); read(1); };
+    $("opgo").onclick = function () { o.remove(); if (!S.op) { S.op = 1; save(); read(1); } else home(); };   // 初回だけ保存して第1話へ。2回目からは何も保存せず、ホームにもどる
   }
 
   /* ---------- ホーム ---------- */
@@ -172,7 +172,7 @@
         '<button class="btn gold" id="go">' + (S.eps[n] && S.eps[n].sc ? "つづきから読む" : "読む") + '</button>') +
       '</div><button class="btn gray" id="units">📚 単元をえらぶ</button><button class="btn gray" id="note">📓 ふり返りノート</button>' +
       '<button class="btn gray" id="wallet">★ 星のかけら（' + S.stars + '）</button>' +
-      (TESTER ? '<button class="btn gray" id="op2">🌅 オープニングをもう一度見る（先生用）</button>' : '');
+      '<button class="btn gray" id="op2">🌅 オープニングをもう一度見る</button>';   // 12/20 上村さん：生徒も見られるように
     app.innerHTML = h;
     if ($("go")) $("go").onclick = function () { read(n); };
     $("units").onclick = units; $("note").onclick = note; $("wallet").onclick = wallet;
