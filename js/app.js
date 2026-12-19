@@ -176,6 +176,7 @@
     app.innerHTML = h;
     if ($("go")) $("go").onclick = function () { read(n); };
     $("units").onclick = units; $("note").onclick = note; $("wallet").onclick = wallet;
+    if ($("travels")) $("travels").onclick = travels;   // 12/20 ホームでも「ほかのトラベルへ」が開くように（今までホームだけつながっていなかった）
     if ($("op2")) $("op2").onclick = opening;
   }
 
