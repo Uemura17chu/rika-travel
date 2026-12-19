@@ -12,7 +12,7 @@
 (function () {
   "use strict";
   var STUDENTS_OPEN = true;                  // 12/19：生徒にも開く（上村先生 12/21 から生徒に見せる）
-  var STUDENT_EPS = [1];                     // 生徒が読める話。話ができたら、ここに番号を足す
+  var STUDENT_EPS = [1, 2, 3, 4, 5, 6, 7, 8]; // 生徒が読める話。話ができたら、ここに番号を足す
   var TEST_NUMS = ["1899", "2899", "3899"];  // 単語トラベルと同じ、先生の確認用番号
   var TANGO_URL = "/Tango-test/tango_travel/";
   var KEY = "rikaTravel_v1", LOG = "tt_rika_log";
