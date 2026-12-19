@@ -7,11 +7,12 @@
      コインにかえるか、スターのままとっておける。
    ・ポイントは単語トラベルと共通：localStorage "tt_rika_log" に {w,q,b} を足すだけ。単語トラベルを開くと、1回だけ通帳に入る。
    ・話は教科書の順に続けて読む。「単元をえらぶ」で変えられる。最後の「灯台」の単元は、ほかの話（第1〜96話）を全部読み終えてから開く。
-   ・当面は先生の確認用番号（1899・2899・3899）だけが中に入れる（STUDENTS_OPEN）。生徒は「準備中」。
+   ・12/19：生徒は第1話だけ読める（STUDENT_EPS）。第2話からは「いま作っています」。先生の確認用番号（1899・2899・3899）は全部の話を見られる。
    ========================================================= */
 (function () {
   "use strict";
-  var STUDENTS_OPEN = false;                 // 生徒に公開するときに true（上村先生の指示があってから）
+  var STUDENTS_OPEN = true;                  // 12/19：生徒にも開く（上村先生 12/21 から生徒に見せる）
+  var STUDENT_EPS = [1];                     // 生徒が読める話。話ができたら、ここに番号を足す
   var TEST_NUMS = ["1899", "2899", "3899"];  // 単語トラベルと同じ、先生の確認用番号
   var TANGO_URL = "/Tango-test/tango_travel/";
   var KEY = "rikaTravel_v1", LOG = "tt_rika_log";
@@ -207,8 +208,10 @@
     s.onload = function () { cb(RIKA_EP[n] || null); }; s.onerror = function () { cb(null); };
     document.head.appendChild(s);
   }
+  function studentOK(n) { return TESTER || STUDENT_EPS.indexOf(n) >= 0; }
   function read(n) {
     if (locked(n)) return home();
+    if (!studentOK(n)) { S.cur = n; save(); return notYet(n); }   // 生徒は、できあがった話だけ
     S.cur = n; save();
     loadEp(n, function (ep) { if (!ep) return notYet(n); scene(n, ep, Math.min(E(n).sc || 0, ep.scenes.length - 1)); });
   }
