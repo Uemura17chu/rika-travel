@@ -7,12 +7,12 @@
      コインにかえるか、スターのままとっておける。
    ・ポイントは単語トラベルと共通：localStorage "tt_rika_log" に {w,q,b} を足すだけ。単語トラベルを開くと、1回だけ通帳に入る。
    ・話は教科書の順に続けて読む。「単元をえらぶ」で変えられる。最後の「灯台」の単元は、ほかの話（第1〜96話）を全部読み終えてから開く。
-   ・12/20：生徒は第1〜35話を読める（STUDENT_EPS）。第36話からは「いま作っています」。先生の確認用番号（1899・2899・3899）は全部の話を見られる。
+   ・12/21：生徒は第1〜36話を読める（STUDENT_EPS）。第37話からは「いま作っています」。先生の確認用番号（1899・2899・3899）は全部の話を見られる。
    ========================================================= */
 (function () {
   "use strict";
   var STUDENTS_OPEN = true;                  // 12/19：生徒にも開く（上村先生 12/21 から生徒に見せる）
-  var STUDENT_EPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]; // 生徒が読める話。話ができたら、ここに番号を足す
+  var STUDENT_EPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]; // 生徒が読める話。話ができたら、ここに番号を足す
   var TEST_NUMS = ["1899", "2899", "3899"];  // 単語トラベルと同じ、先生の確認用番号
   var TANGO_URL = "/Tango-test/tango_travel/";
   var KEY = "rikaTravel_v1", LOG = "tt_rika_log";
@@ -115,7 +115,8 @@
     var key = function (e) { if (e.key === "Escape") close(); };
     document.addEventListener("keydown", key); $("tvBack").onclick = close; o.onclick = function (e) { if (e.target === o) close(); };
   }
-  function pic(src, draw, u, big) {
+  function pic(src, draw, u, big, zu) {   // 12/21 zu＝絵のとなりに置く文字なしの図（スマホでは絵の下）
+    if (zu) return '<div class="pz">' + pic(src, draw, u, big) + '<img class="zu" src="img/' + esc(zu) + '" alt="観察の図" onerror="this.remove()"></div>';
     var c = u.col, ph = 'linear-gradient(160deg,' + c[0] + ',' + c[1] + ' 45%,' + c[2] + ' 80%,' + c[3] + ')';
     return '<div class="pic' + (big ? ' big' : '') + '" style="background:' + ph + '">' +
       '<div class="ph"><b>' + (big ? '✨ 感動の一枚絵 ✨' : '🎨 イラスト準備中') + '</b>' + (TESTER && draw ? '<small>' + esc(draw) + '</small>' : '') + '</div>' +
@@ -231,7 +232,7 @@
     e.sc = i; save();
     var head = bar("第" + n + "話　" + esc(meta(n).t), true) + '<div class="prog"><i style="width:' + Math.round(i / ep.scenes.length * 100) + '%"></i></div>';
     if (sc.q) return question(n, ep, i, head);
-    app.innerHTML = head + '<div class="card">' + pic(sc.img, sc.draw, u, sc.big) +
+    app.innerHTML = head + '<div class="card">' + pic(sc.img, sc.draw, u, sc.big, sc.zu) +
       (sc.cap ? '<div class="cap">' + esc(sc.cap) + '</div>' : '') + lines(sc.lines) +
       '<div class="nav">' + (i > 0 ? '<button class="btn gray" id="pv">← もどる</button>' : '') + '<button class="btn" id="nx">' + (sc.end ? "読み終わった！" : "つぎへ →") + '</button></div></div>';
     wireBack();

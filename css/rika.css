@@ -69,3 +69,9 @@ textarea{width:100%;min-height:96px;border:2px solid #d6dcec;border-radius:12px;
 .op .nar{color:#fff;font-size:20px;margin:18px;opacity:0;animation:appear 1.2s 2s forwards;text-align:center}
 .tmark{display:inline-block;background:#6b5a8e;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800}
 .drawnote{font-size:12px;color:#6b5a8e;background:#f3effa;border-radius:8px;padding:6px 8px;margin:-4px 0 8px}
+
+/* 12/21 絵のとなりの図（第36話から）。広い画面は横ならび、せまい画面は絵の下 */
+.pz{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.pz .pic{flex:3;margin-bottom:0}
+.pz .zu{flex:2;min-width:0;max-width:40%;max-height:340px;object-fit:contain;background:#fff;border-radius:14px;padding:6px;box-sizing:border-box}
+@media (max-width:700px){.pz{flex-direction:column;align-items:stretch}.pz .zu{max-width:100%;max-height:260px}}
