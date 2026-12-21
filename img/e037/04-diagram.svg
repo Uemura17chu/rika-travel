@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img">
+ <title>明るい昼と光のない夜の葉の気体交換</title>
+ <desc>強い光の下では光合成による気体交換が呼吸による気体交換を上回る。光のない夜は呼吸による気体交換のみ。青緑は酸素、橙は二酸化炭素。</desc>
+ <defs>
+  <linearGradient id="green" x2="1" y2="1"><stop stop-color="#a7ce70"/><stop offset="1" stop-color="#3e8955"/></linearGradient>
+  <g id="leaf">
+   <path d="M-56 65 C-80 32 -70 -11 -41 -39 C-15 -64 24 -73 59 -83 C64 -45 59 -8 29 27 C4 55 -26 64 -56 65Z" fill="url(#green)" stroke="#286544" stroke-width="4"/>
+   <path d="M-73 87 Q-32 35 40 -54 M-35 40 Q-54 17 -49 -6 M-13 12 Q18 10 39 -11 M-1 -4 Q-9 -29 4 -48" fill="none" stroke="#e5efb8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="inC" fill="#a84418"><path d="M0-8H90V-22L122 0 90 22V8H0Z"/></g>
+  <g id="inO" fill="#056578"><path d="M0-8H90V-22L122 0 90 22V8H0Z"/></g>
+ </defs>
+ <rect x="15" y="15" width="454" height="450" rx="28" fill="#fff6dc" stroke="#d8bd7c" stroke-width="3"/>
+ <rect x="491" y="15" width="454" height="450" rx="28" fill="#ebf0fb" stroke="#b1bedc" stroke-width="3"/>
+ <g fill="none" stroke="#b06c0a" stroke-width="6" stroke-linecap="round" transform="translate(242 82)">
+  <circle r="21" fill="#f7c253"/>
+  <path d="M0-36v-10 M0 36v10 M-36 0h-10 M36 0h10 M-26-26l-8-8 M26 26l8 8 M26-26l8-8 M-26 26l-8 8"/>
+ </g>
+ <path d="M734 48c-21 8-30 28-21 47 9 19 30 25 46 14-18 1-31-10-34-24-4-15 1-28 9-37Z" fill="#49638c"/>
+ <use href="#leaf" x="242" y="263"/>
+ <use href="#leaf" x="718" y="263"/>
+ <!-- Day, photosynthesis on upper row; day and night, respiration on lower row. -->
+ <use href="#inC" transform="translate(45 181) scale(1.06)"/>
+ <use href="#inO" transform="translate(316 181) scale(1.06)"/>
+ <use href="#inO" transform="translate(70 322) scale(.78 .55)"/>
+ <use href="#inC" transform="translate(331 322) scale(.78 .55)"/>
+ <use href="#inO" transform="translate(546 322) scale(.78 .55)"/>
+ <use href="#inC" transform="translate(807 322) scale(.78 .55)"/>
+</svg>
