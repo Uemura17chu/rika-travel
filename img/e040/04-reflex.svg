@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="手を引っこめる反射の道すじの図" font-family="sans-serif">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="ab" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker></defs>
+<rect width="960" height="640" fill="#fff"/>
+<text x="480" y="44" font-size="28" font-weight="bold" text-anchor="middle" fill="#222">手を引っこめる反射の道すじ</text>
+<ellipse cx="760" cy="140" rx="80" ry="56" fill="#fde2e4" stroke="#b56576" stroke-width="3"/>
+<text x="760" y="148" font-size="22" text-anchor="middle" fill="#7a2e3b">脳</text>
+<rect x="735" y="200" width="50" height="330" rx="22" fill="#fff3cd" stroke="#b8860b" stroke-width="3"/>
+<text x="760" y="560" font-size="20" text-anchor="middle" fill="#7d5a00">せきずい</text>
+<rect x="60" y="300" width="160" height="70" rx="30" fill="#f5d0a9" stroke="#8d6e63" stroke-width="3"/>
+<text x="140" y="342" font-size="18" text-anchor="middle" fill="#4e342e">指先の皮膚</text>
+<text x="140" y="400" font-size="16" text-anchor="middle" fill="#4e342e">（感覚器官）</text>
+<ellipse cx="420" cy="480" rx="120" ry="40" fill="#f8c9c0" stroke="#a0522d" stroke-width="3"/>
+<text x="420" y="487" font-size="18" text-anchor="middle" fill="#5d2e1a">うでの筋肉</text>
+<path d="M 220 320 C 420 300, 600 300, 735 330" fill="none" stroke="#c0392b" stroke-width="4" marker-end="url(#ar)"/>
+<text x="470" y="290" font-size="20" text-anchor="middle" fill="#c0392b" font-weight="bold">① 感覚神経</text>
+<path d="M 735 400 C 650 440, 600 470, 545 478" fill="none" stroke="#1f6fb2" stroke-width="4" marker-end="url(#ab)"/>
+<text x="660" y="470" font-size="20" text-anchor="middle" fill="#1f6fb2" font-weight="bold">② 運動神経</text>
+<path d="M 760 200 L 760 200" stroke="none"/>
+<path d="M 790 300 C 840 260, 840 220, 810 190" fill="none" stroke="#888" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ag)"/>
+<text x="850" y="250" font-size="15" fill="#666" text-anchor="start">脳にも</text>
+<text x="850" y="270" font-size="15" fill="#666" text-anchor="start">伝わる</text>
+</svg>
