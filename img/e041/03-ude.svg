@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640"><rect width="100%" height="100%" fill="#fff"/>
+<line x1="300" y1="140" x2="300" y2="400" stroke="#bbb" stroke-width="22" stroke-linecap="round"/>
+<line x1="300" y1="400" x2="530" y2="250" stroke="#bbb" stroke-width="18" stroke-linecap="round"/>
+<circle cx="300" cy="400" r="20" fill="#eee" stroke="#888" stroke-width="3"/>
+<path d="M318,170 Q427.75,266.25 365.5,362.5 Q381.75,266.25 318,170" fill="#e98a8a" stroke="#a33" stroke-width="2"/>
+<path d="M282,170 Q230.0,294.0 278,418 Q254.0,294.0 282,170" fill="#e98a8a" stroke="#a33" stroke-width="2"/>
+<circle cx="318" cy="170" r="6" fill="#fff" stroke="#555" stroke-width="2"/>
+<circle cx="365.5" cy="362.5" r="6" fill="#fff" stroke="#555" stroke-width="2"/>
+<circle cx="282" cy="170" r="6" fill="#fff" stroke="#555" stroke-width="2"/>
+<circle cx="278" cy="418" r="6" fill="#fff" stroke="#555" stroke-width="2"/>
+<text x="400" y="200" font-size="22" fill="#b3261e">内側の筋肉：縮む</text>
+<text x="40" y="300" font-size="22">外側の筋肉：ゆるむ</text>
+<text x="240" y="610" font-size="26">曲げる</text>
+<line x1="700" y1="140" x2="700" y2="400" stroke="#bbb" stroke-width="22" stroke-linecap="round"/>
+<line x1="700" y1="400" x2="720" y2="630" stroke="#bbb" stroke-width="18" stroke-linecap="round"/>
+<circle cx="700" cy="400" r="20" fill="#eee" stroke="#888" stroke-width="3"/>
+<path d="M718,170 Q765.5,313.75 713.0,457.5 Q741.5,313.75 718,170" fill="#e98a8a" stroke="#a33" stroke-width="2"/>
+<path d="M682,170 Q608.0,294.0 678,418 Q654.0,294.0 682,170" fill="#e98a8a" stroke="#a33" stroke-width="2"/>
+<circle cx="718" cy="170" r="6" fill="#fff" stroke="#555" stroke-width="2"/>
+<circle cx="713.0" cy="457.5" r="6" fill="#fff" stroke="#555" stroke-width="2"/>
+<circle cx="682" cy="170" r="6" fill="#fff" stroke="#555" stroke-width="2"/>
+<circle cx="678" cy="418" r="6" fill="#fff" stroke="#555" stroke-width="2"/>
+<text x="748" y="250" font-size="20">内側：ゆるむ</text>
+<text x="540" y="300" font-size="20" fill="#b3261e">外側：縮む</text>
+<text x="640" y="610" font-size="26">のばす</text>
+<text x="20" y="630" font-size="18">白丸＝けん（筋肉の両はしが、関節をまたいで別の骨につく）</text>
+</svg>
