@@ -105,10 +105,14 @@
   // 12/19 上村先生：ほかのトラベルへのボタンは上に1つだけ。押すと、単語・英文法・漢字が並ぶ（今いる理科はのせない）
   function travels() {
     var o = document.createElement("div"); o.className = "night"; o.style.justifyContent = "center"; o.style.background = "rgba(10,16,48,.75)";
-    o.innerHTML = '<div class="card" style="width:min(92vw,460px)"><div class="h1">🧳 ほかのトラベル</div>' +
+    o.innerHTML = '<div class="card" style="width:min(92vw,460px);max-height:90vh;overflow:auto"><div class="h1" style="color:#1a2340">🧳 ほかのトラベル</div>' +
       '<a class="btn gold" style="text-align:center;text-decoration:none" href="' + TANGO_URL + '">🌏 単語トラベル</a>' +
       '<a class="btn" style="text-align:center;text-decoration:none;background:#2f7fd8" href="' + TANGO_URL + 'eibunpo/index.html">📘 英文法トラベル</a>' +
       '<a class="btn" style="text-align:center;text-decoration:none;background:#7b4fc9" href="/kanji-travel/">✍️ 漢字トラベル</a>' +
+      // 12/22 上村先生：ほかのトラベルが3つしか出なかった → 歴史・地理・公民も
+      '<a class="btn" style="text-align:center;text-decoration:none;background:#8a2a3a" href="/rekishi-travel/">🏺 歴史トラベル</a>' +
+      '<a class="btn" style="text-align:center;text-decoration:none;background:#1f6f8b" href="/chiri-travel/">🗺️ 地理トラベル</a>' +
+      '<a class="btn" style="text-align:center;text-decoration:none;background:#c8661c" href="/koumin-travel/">🏛️ 公民トラベル</a>' +
       '<button class="btn gray" id="tvBack">もどる</button></div>';
     document.body.appendChild(o);
     var close = function () { document.removeEventListener("keydown", key); o.remove(); };
