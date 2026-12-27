@@ -7,6 +7,17 @@
 <meta name="theme-color" content="#0d1b4c">
 <title>理科トラベル</title>
 <link rel="stylesheet" href="css/rika.css?v=r3-zu">
+<style>
+/* スマホだけ：固定オーバーレイの実際の高さに合わせ、星を文字より少し上で止める。タブレットは従来どおり。 */
+@media (max-width:600px){
+  .night .frag{animation-name:fallPhone}
+  @keyframes fallPhone{
+    0%{top:-60px;transform:rotate(0)}
+    80%{top:max(0px,calc(100% - 388px));transform:rotate(300deg)}
+    100%{top:max(0px,calc(100% - 408px));transform:rotate(360deg)}
+  }
+}
+</style>
 </head>
 <body>
 <div id="sky"></div>
